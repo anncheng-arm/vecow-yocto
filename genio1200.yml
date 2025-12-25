@@ -1,0 +1,27 @@
+header:
+  version: 1
+
+repos:
+  poky:
+    url: https://git.yoctoproject.org/git/poky
+    tag: walnascar-5.2.4
+    commit: d0b46a6624ec9c61c47270745dd0b2d5abbe6ac1
+
+  meta-ann:
+    path: meta-ann
+
+local_conf_header:
+  meta-custom: |
+    DISTRO ?= "poky"
+    MACHINE ?= "genericarm64"
+    EXTRA_IMAGE_FEATURES ?= "allow-empty-password empty-root-password allow-root-login"
+    INIT_MANAGER = "systemd"
+
+bblayers_conf_header:
+  custom: |
+    BBLAYERS = " \
+      ${TOPDIR}/../poky/meta \
+      ${TOPDIR}/../poky/meta-poky \
+      ${TOPDIR}/../poky/meta-yocto-bsp \
+      ${TOPDIR}/../meta-ann \
+    "
